@@ -18,6 +18,7 @@
     playing = null;
     cancelAnimationFrame(frame);
     audio.pause();
+    if (audio.tagName === 'VIDEO') audio.hidden = true;
     audio.currentTime = 0;
     btn.classList.remove('playing');
     btn.querySelector('span').textContent = btn.dataset.label;
@@ -44,7 +45,22 @@
     btn.classList.add('playing');
     btn.querySelector('span').textContent = 'Stop';
     try {
-      await audio.play();
+      // Slide 4: one media clock for the animation, soundtrack and word highlights.
+      // The original still + WAV is also available offline if the movie cannot play.
+      const movie = section.querySelector('video');
+      if (movie && !matchMedia('(prefers-reduced-motion: reduce)').matches && movie.canPlayType('video/mp4')) {
+        track.audio = movie;
+        try {
+          await movie.play();
+          if (playing !== track) return;
+          movie.hidden = false;
+        } catch {
+          if (playing !== track) return;
+          movie.pause();
+          track.audio = audio;
+        }
+      }
+      if (track.audio === audio) await audio.play();
       if (playing === track && track.notes.length) followBeat();
     } catch {
       if (playing === track) {
@@ -55,8 +71,18 @@
   }
   document.querySelectorAll('.playback').forEach(btn => {
     btn.addEventListener('click', () => play(btn));
-    const audio = btn.parentNode.querySelector('audio');
-    audio.addEventListener('ended', () => { if (playing?.audio === audio) stopSound(); });
+    btn.closest('.slide').querySelectorAll('audio,video').forEach(media => {
+      media.addEventListener('ended', () => { if (playing?.audio === media) stopSound(); });
+    });
+  });
+  // If the network fails after the first frame, do not leave a frozen Stop button.
+  const danceMovie = document.querySelector('.dance video');
+  danceMovie?.addEventListener('error', () => {
+    if (playing?.audio !== danceMovie || danceMovie.hidden) return;
+    const { btn } = playing;
+    stopSound();
+    danceMovie.remove();
+    play(btn);
   });
   window.addEventListener('pagehide', stopSound);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopSound(); });

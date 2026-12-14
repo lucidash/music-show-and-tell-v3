@@ -1,8 +1,8 @@
 {
-  "name": "music-show-and-tell-v2",
+  "name": "music-show-and-tell-v3",
   "version": "1.0.0",
   "private": true,
   "description": "Music: kindergarten Show & Tell with five musical scenes, bilingual script and cue cards",
-  "scripts": { "build": "node scripts/build.mjs", "preview": "python3 -m http.server 4173 --bind 127.0.0.1" },
+  "scripts": { "dance": "node scripts/dance/render.mjs", "build": "node scripts/build.mjs", "preview": "python3 -m http.server 4173 --bind 127.0.0.1" },
   "engines": { "node": ">=22" }
 }

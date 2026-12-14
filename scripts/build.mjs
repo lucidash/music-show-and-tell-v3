@@ -38,7 +38,7 @@ for(const [name,html] of Object.entries({...pages,...styles})) {
   }
 }
 for (const [file,pattern,n] of [
-  ['index.html',/aria-roledescription="slide"/g,8], ['index.html',/<audio /g,5],
+  ['index.html',/aria-roledescription="slide"/g,8], ['index.html',/<audio /g,5], ['index.html',/<video /g,1],
   ['script.html',/class="script-section"/g,8], ['cards.html',/class="cue-card"/g,8]
 ]) {
   if ((pages[file].match(pattern) || []).length !== n) throw new Error(file+' count mismatch for '+pattern);

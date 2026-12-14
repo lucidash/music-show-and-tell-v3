@@ -50,13 +50,16 @@ function line(s,d) {
 function slide(s,d) {
   const tag = s.id === 1 ? 'h1' : 'h2';
   const title = `<${tag} id="title-${s.id}">${esc(s.title)}</${tag}>`;
+  const animation = s.key === 'dance'
+    ? '<video hidden playsinline preload="none" aria-hidden="true" disablepictureinpicture poster="assets/dance.jpg" src="assets/dance.mp4" width="1254" height="1254"></video>'
+    : '';
   const body = s.key === 'recap' ?
     `<div class="summary">${title}<div class="parade">${d.slides.slice(1,6).map(x=>
       `<figure class="${x.key}">${picture(x)}<figcaption>${esc(word(x))}</figcaption></figure>`).join('')}</div></div>` :
     `<div class="copy">${title}
       <p class="line">${line(s,d)}</p>
 ${playButton(s)}
-    </div><div class="art">${picture(s,s.alt)}</div>`;
+    </div><div class="art">${picture(s,s.alt)}${animation}</div>`;
   return `<section class="slide ${s.key}${s.id === 1 || s.id === 8 ? ' sunshine' : ''}" id="slide-${s.id}" aria-labelledby="title-${s.id}" aria-roledescription="slide"${s.id === 1 ? '' : ' hidden'}>${body}</section>`;
 }
 

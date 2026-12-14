@@ -1,8 +1,20 @@
-# Music | Alone or together
+# Music | Alone or together · V3
 
 **Essential Question:** What are different ways to enjoy music?
 
-[발표 슬라이드](https://lucidash.github.io/music-show-and-tell-v2/) · [영·한 대본과 예상 질문](https://lucidash.github.io/music-show-and-tell-v2/script.html) · [인쇄용 큐 카드](https://lucidash.github.io/music-show-and-tell-v2/cards.html) · [영어 발표문](speech.txt)
+[발표 슬라이드](https://lucidash.github.io/music-show-and-tell-v3/) · [영·한 대본과 예상 질문](https://lucidash.github.io/music-show-and-tell-v3/script.html) · [인쇄용 큐 카드](https://lucidash.github.io/music-show-and-tell-v3/cards.html) · [영어 발표문](speech.txt)
+
+## 4장 Dance
+
+[4장 바로 열기](https://lucidash.github.io/music-show-and-tell-v3/#slide-4) · [음악이 있는 영상](https://lucidash.github.io/music-show-and-tell-v3/assets/dance.mp4) · [무음 반복 GIF](https://lucidash.github.io/music-show-and-tell-v3/assets/dance.gif)
+
+[V2](https://lucidash.github.io/music-show-and-tell-v2/)에서 **4장의 재생 중 그림만** 움직이도록 바꾼 버전입니다. 나머지 장면과 인쇄 자료(버전 표기와 PDF 안의 링크 포함)는 V2와 동일합니다.
+
+- **Slow to fast** 또는 **P**를 누르면 6.8초간 재생됩니다. 0.16초부터 네 박자 동안 좌우로 흔들고, 3.36초부터 두 배 빠른 여덟 박자에 맞춰 뛰고 돌아요.
+- 발표에는 소리와 동작이 같은 시계로 재생되는 MP4를 사용합니다. 정지하거나 다른 슬라이드로 이동하면 원래 삽화로 돌아옵니다. 동작 줄이기가 켜져 있거나 동영상 재생을 시작할 수 없으면 원래 그림과 WAV를 사용합니다.
+- 별도 GIF는 공유용입니다. 발표 화면에서는 불러오지 않습니다.
+
+## 주제
 
 > We can listen to music, sing, dance, play instruments, or go to concerts.
 > We can enjoy music alone or together!
@@ -38,9 +50,9 @@
 
 ## 연습과 인쇄
 
-- [링 카드용 대본 PDF](https://lucidash.github.io/music-show-and-tell-v2/script-cards.pdf): 슬라이드마다 그림, 영어 대본 전체, 한국어 뜻과 동작을 한 카드에 담았습니다. A4 세 장에 대본 카드 8장과 이름을 쓸 수 있는 표지 1장이 나옵니다.
-- [대본](https://lucidash.github.io/music-show-and-tell-v2/script.html): 그림을 누르면 해당 장으로 이동합니다. 기본 인쇄 형식은 **링 카드 3쪽**입니다. 예상 질문 5개와 어휘까지 인쇄하려면 **문서형 3쪽**을 선택하세요.
-- [큐 카드](https://lucidash.github.io/music-show-and-tell-v2/cards.html): 1~3쪽에는 첫마디와 그림으로 연습하는 카드 8장과 표지가 있습니다. 4쪽은 자르지 않고 쓰는 세로형 요약표입니다.
+- [링 카드용 대본 PDF](https://lucidash.github.io/music-show-and-tell-v3/script-cards.pdf): 슬라이드마다 그림, 영어 대본 전체, 한국어 뜻과 동작을 한 카드에 담았습니다. A4 세 장에 대본 카드 8장과 이름을 쓸 수 있는 표지 1장이 나옵니다.
+- [대본](https://lucidash.github.io/music-show-and-tell-v3/script.html): 그림을 누르면 해당 장으로 이동합니다. 기본 인쇄 형식은 **링 카드 3쪽**입니다. 예상 질문 5개와 어휘까지 인쇄하려면 **문서형 3쪽**을 선택하세요.
+- [큐 카드](https://lucidash.github.io/music-show-and-tell-v3/cards.html): 1~3쪽에는 첫마디와 그림으로 연습하는 카드 8장과 표지가 있습니다. 4쪽은 자르지 않고 쓰는 세로형 요약표입니다.
 - 발표 화면은 인쇄 시 16:9 슬라이드 8장으로 나옵니다.
 
 **링으로 묶기:** A4 가로, 단면, 실제 크기(100%), 용지 한 장당 1쪽으로 인쇄하세요. 브라우저에서는 머리글과 바닥글을 끄세요. 세로 점선 두 곳만 자르면 대본 카드와 큐 카드 모두 99 × 210 mm입니다. 3쪽 오른쪽의 표지를 맨 앞에 놓고 1~8번을 순서대로 포개세요. 왼쪽 위에 표시된 원(왼쪽과 위쪽에서 각각 10 mm)에 구멍을 뚫어 링에 끼우세요.
@@ -49,10 +61,13 @@
 
 - 방향키, PageUp / PageDown, 화면 화살표, 좌우 스와이프로 한 장씩 이동합니다. Space는 다음 장으로 이동합니다. 버튼에 키보드 포커스가 있으면 그 버튼을 실행합니다.
 - 숫자 1~8은 해당 장, Home / End는 첫 장과 마지막 장으로 이동합니다. 전체 화면을 지원하는 브라우저에서는 F 키도 쓸 수 있습니다.
-- [5장 바로 보기](https://lucidash.github.io/music-show-and-tell-v2/#slide-5)처럼 주소 뒤에 `#slide-5`를 붙일 수 있습니다.
-- [전체 프로젝트 내려받기](https://github.com/lucidash/music-show-and-tell-v2/archive/refs/heads/main.zip) 후 압축을 풀고 `index.html`을 여세요. 폴더 구조를 유지하면 인터넷 연결이나 추가 설치 없이 사용할 수 있습니다.
+- [5장 바로 보기](https://lucidash.github.io/music-show-and-tell-v3/#slide-5)처럼 주소 뒤에 `#slide-5`를 붙일 수 있습니다.
+- [전체 프로젝트 내려받기](https://github.com/lucidash/music-show-and-tell-v3/archive/refs/heads/main.zip) 후 압축을 풀고 `index.html`을 여세요. 폴더 구조를 유지하면 인터넷 연결이나 추가 설치 없이 사용할 수 있습니다.
 
 ## 수정과 배포
+
+- 4장의 애니메이션은 저장소에 포함됩니다. 다시 만들 때만 FFmpeg(libx264)가 필요합니다. 음원을 변경했다면 `npm run build` → `npm run dance` → `npm run build` 순으로 실행하세요. `scripts/dance/`에 동작과 렌더링 코드를 두었습니다.
+- 세 아이의 움직임은 V2의 원본 삽화 위에 관절별로 동작을 적용했습니다. 회전 중의 다른 각도는 내장 ImageGen으로 제작했습니다. [회전 원화](scripts/dance/turn.png) · [생성 프롬프트](scripts/dance/prompt.txt)
 
 - `src/content.json`에 영어·한국어 문장, 핵심어, 동작, 큐 카드, 예상 질문을 함께 관리합니다.
 - `src/pages.mjs`와 같은 폴더의 CSS 및 JS에서 페이지와 조작 방식을 수정합니다.

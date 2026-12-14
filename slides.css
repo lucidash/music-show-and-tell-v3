@@ -64,11 +64,15 @@ h2{font-size:min(11.35cqw,24cqh)}
 .line [data-note]{display:inline-block;transition:color .08s,transform .08s}
 .line [data-note].lit{color:var(--red);transform:translateY(-.06em) scale(1.045);text-decoration:underline;text-underline-offset:.14em}
 .art{position:absolute;inset:0 0 0 46%;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.art img{
+.art img,.dance .art video{
   display:block;max-width:95%;max-height:94%;width:auto;height:auto;object-fit:contain;
   mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent),linear-gradient(transparent,#000 2%,#000 98%,transparent);
   mask-composite:intersect;
 }
+.dance .art{container-type:size}
+.dance .art video{position:absolute;inset:0;margin:auto;aspect-ratio:1;width:min(95cqw,94cqh,1254px)}
+@media screen{.dance .art:has(video:not([hidden])) img{opacity:0}}
+@media print{.dance .art video{display:none}}
 .sunshine .art img{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 95%,transparent),linear-gradient(transparent,#000 2%,#000 97%,transparent)}
 .music{position:relative;margin-top:6.8cqh}
 .playback{
