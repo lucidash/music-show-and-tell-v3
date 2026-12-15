@@ -47,7 +47,7 @@
 - **3장** [생일 축하 노래 첫 소절](assets/sing.wav)이 두 번 나와요(총 8.2초). 처음엔 듣고, 두 번째에 ‘Happy’부터 다시 색이 바뀌는 가사를 보며 따라 불러 보세요. 가창은 선택 사항이며 152단어에 포함하지 않았습니다.
 - **4장** 같은 네 음이 두 배 빠르게 돌아와요. 몸짓도 천천히 흔들기에서 폴짝 뛰기로 바꿔요.
 - **5장** 피아노와 북의 역할을 먼저 설명해요. 재생하면 피아노만, 북만, 두 악기 함께 순으로 들려요. 소리에 맞춰 화면의 단어에 색이 들어옵니다.
-- **6장** 현악기 소리를 잠깐 듣고 마지막 음이 사라지면 친구들과 박수로 답해요.
+- **6장** [바이올린과 첼로 연주](assets/concert.wav)에서 낮은 첼로가 먼저 시작하고 높은 바이올린이 합류해요. 두 악기가 함께 마지막 음을 마치면 친구들과 박수를 쳐요.
 
 소리를 틀 수 없으면 그림과 동작으로 진행하세요. 5장 마지막 질문 대신 “Now they’re making music together!”라고 말하면 자연스럽습니다.
 
@@ -69,12 +69,13 @@
 
 ## 수정과 배포
 
-- 4장의 애니메이션은 저장소에 포함됩니다. 다시 만들 때만 FFmpeg(libx264)가 필요합니다. 음원을 변경했다면 `npm run build` → `npm run dance` → `npm run build` 순으로 실행하세요. `scripts/dance/`에 동작과 렌더링 코드를 두었습니다.
+- 4장의 애니메이션은 저장소에 포함됩니다. 다시 만들 때만 FFmpeg(libx264)가 필요합니다. 4장 음원을 변경했다면 `npm run build` → `npm run dance` → `npm run build` 순으로 실행하세요. `scripts/dance/`에 동작과 렌더링 코드를 두었습니다.
 - 세 아이의 움직임은 V2의 원본 삽화 위에 관절별로 동작을 적용했습니다. 회전 중의 다른 각도는 내장 ImageGen으로 제작했습니다. [회전 원화](scripts/dance/turn.png) · [생성 프롬프트](scripts/dance/prompt.txt)
 
 - `src/content.json`에 영어·한국어 문장, 핵심어, 동작, 큐 카드, 예상 질문을 함께 관리합니다.
 - `src/pages.mjs`와 같은 폴더의 CSS 및 JS에서 페이지와 조작 방식을 수정합니다.
-- `scripts/music.mjs`에서 다섯 음원을 합성하고 가사와 구간별 강조 시점을 정의합니다. 실제 악기 녹음이 아니라 장면별로 소리의 차이를 들어보는 예시입니다.
+- `scripts/music.mjs`에서 2~5장 음원을 합성하고 가사와 구간별 강조 시점을 정의합니다.
+- 6장은 저장소에 포함된 6.1초 스테레오 파일 `assets/concert.wav`를 사용합니다. 편곡을 바꿀 때만 `uv run scripts/concert.py`로 악기 샘플 6개를 받아 음원을 다시 만들고 `npm run build`를 실행하세요. 일반 빌드와 발표에는 인터넷이나 Python이 필요하지 않습니다.
 - Node.js 22 이상에서 `npm run build`를 실행합니다. 대본·카드·그림·오디오의 대응과 로컬 참조를 검사하고 루트의 정적 파일 및 `dist/`를 만듭니다. 추가 패키지는 필요 없습니다.
 - 대본·그림·인쇄 스타일을 수정했다면 빌드한 대본의 **링 카드 3쪽**을 PDF로 저장해 루트의 `script-cards.pdf`를 교체하세요. 그림 링크가 로컬 파일이 아닌 공개 슬라이드를 가리키는지 확인한 뒤 다시 빌드하세요.
 - 이 저장소의 GitHub Pages는 `main` 루트에서 배포합니다. 수정 후 빌드 결과를 함께 커밋하세요. `dist/`는 Git에서 제외합니다.
@@ -83,5 +84,6 @@
 
 - [첫 번째 버전](https://lucidash.github.io/music-show-and-tell/)은 한 곡과 참여 활동 중심입니다. 이 버전은 별도 저장소와 별도 주소를 사용합니다. [Getting Along with Others](https://github.com/lucidash/getting-along-with-others-show-and-tell)와 [Nature Watch](https://github.com/lucidash/nature-watch-show-and-tell)처럼 상황과 이유를 영어로 설명합니다.
 - 내장 ImageGen으로 제작한 그림 7장입니다. [그림별 생성 프롬프트](assets/prompts.json)에 캐릭터 참고 자료와 새 장면 설명을 기록했습니다.
-- 3장의 생일 축하 노래 첫 소절은 [Happy Birthday, NoteAtlas](https://www.noteatlas.org/piano/songs/happy-birthday/)의 조성 설명을 참고했습니다. 나머지는 발표를 위해 새로 만든 짧은 연주 예시입니다. 외부 녹음을 사용하지 않았습니다.
+- 3장의 생일 축하 노래 첫 소절은 [Happy Birthday, NoteAtlas](https://www.noteatlas.org/piano/songs/happy-birthday/)의 조성 설명을 참고했습니다. 나머지는 발표를 위해 새로 만든 짧은 연주 예시입니다.
+- 6장의 바이올린과 첼로는 [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/)의 [Solo Violin / Arco Vib, Cello Section / susvib](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings) 단음 녹음을 사용했습니다. CC0 1.0 · 녹음 Sam Gossner, Simon Dalzell · 샘플 편집 Elan Hickler/Soundemote.
 - [Fredoka](https://fontsource.org/fonts/fredoka) 영문 글꼴은 [SIL Open Font License 1.1](assets/Fredoka-OFL.txt)로 배포합니다.

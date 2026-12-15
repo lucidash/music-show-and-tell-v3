@@ -1,4 +1,4 @@
-/** Five short, locally synthesized musical examples. No samples or external players. */
+/** Four synth cues and one pre-rendered string duet. All playback is local. */
 import { writeFile } from 'node:fs/promises';
 const rate = 24000;
 const tau = 2 * Math.PI;
@@ -9,7 +9,7 @@ const examples = {
   sing:    { seconds: 2 * birthdayPhrase, phraseSeconds: birthdayPhrase, markers: [0.18, 0.82, 2.10, 2.74] },
   dance:   { seconds: 6.8, markers: [0.16, 3.36] },
   play:    { seconds: 7.3, markers: [0.16, 2.40, 4.64] },
-  concert: { seconds: 6.1, markers: [] }
+  concert: { seconds: 6.1, markers: [], preRendered: true }
 };
 
 export function audioInfo(key) {
@@ -48,18 +48,6 @@ function synth(key, {seconds,markers}) {
       return vol*Math.min(1,t*1300)*(body*Math.exp(-9*t)+.32*grain*Math.exp(-90*t));
     });
   }
-  function bow(at, note, duration, vol) {
-    const w=tau*pitch(note);
-    const partials = note<60 ? [1,.78,.38,.19,.23,.16,.12,.07,.035] : [1,.51,.29,.24,.13,.10,.08,.06,.04];
-    mix(at, duration+.16, t => {
-      const attack = Math.min(1,t/.105);
-      const release = Math.min(1,(duration+.16-t)/.23);
-      const phase = w * (t+.0001*attack*Math.sin(tau*5.4*t));
-      let value=0;
-      for (let h=0;h<partials.length;h++) value += partials[h]*Math.sin((h+1)*phase + h*.42);
-      return .63*value*attack*release*vol*(.92+.08*Math.sin(tau*3.7*t));
-    });
-  }
   if(key==='listen') {
     // Slow, overlapping music-box notes, fading out at the pillow.
     [79,76,72,71,69,67,72].forEach((n,i)=>keys(.1+i*.74,n,1.65,.49,true));
@@ -92,14 +80,6 @@ function synth(key, {seconds,markers}) {
     for (const start of [beat,both]) {
       for(let i=0;i<4;i++) drum(start+i*.56,i===0?.78:.65,i%2?164:146);
     }
-  } else if(key==='concert') {
-    // Bowed-string duet with a slow resolving phrase and a small hall tail.
-    [67,71,74,76,74,72,71,67].forEach((n,i)=>bow(.12+i*.60,n,i===7?1.32:.58,.58));
-    [43,47,48,50,43].forEach((n,i)=>bow(.12+1.2*i,n,i===4?.84:1.13,.45));
-    for(const [delay,gain] of [[.043,.12],[.079,.085],[.123,.06]]) {
-      const delta = Math.round(rate*delay);
-      for(let i=delta;i<samples.length;i++) samples[i]+=gain*samples[i-delta];
-    }
   }
   const peak = samples.reduce((p,x)=>Math.max(p,Math.abs(x)),0);
   if(!Number.isFinite(peak) || peak===0) throw new Error('Empty track: '+key);
@@ -114,6 +94,7 @@ function synth(key, {seconds,markers}) {
 }
 export async function writeAudio(dir) {
   for(const [key, info] of Object.entries(examples)) {
+    if (info.preRendered) continue; // scripts/concert.py renders the checked-in WAV separately.
     await writeFile(new URL(key+'.wav',dir),synth(key,info));
   }
 }
