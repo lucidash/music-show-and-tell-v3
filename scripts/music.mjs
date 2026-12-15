@@ -3,9 +3,10 @@ import { writeFile } from 'node:fs/promises';
 const rate = 24000;
 const tau = 2 * Math.PI;
 const pitch = note => 440 * 2 ** ((note-69)/12);
+const birthdayPhrase = 4.1;
 const examples = {
   listen:  { seconds: 6.2, markers: [] },
-  sing:    { seconds: 4.1, markers: [0.18, 0.82, 2.10, 2.74] },
+  sing:    { seconds: 2 * birthdayPhrase, phraseSeconds: birthdayPhrase, markers: [0.18, 0.82, 2.10, 2.74] },
   dance:   { seconds: 6.8, markers: [0.16, 3.36] },
   play:    { seconds: 7.3, markers: [0.16, 2.40, 4.64] },
   concert: { seconds: 6.1, markers: [] }
@@ -67,7 +68,9 @@ function synth(key, {seconds,markers}) {
     // Opening phrase of Happy Birthday to You in F. Two syllables on each of the first two words.
     const [a,b,c,d]=markers;
     const onsets=[a,a+.48,b,b+.64,c,d];
-    [60,60,62,60,65,64].forEach((n,i)=>keys(onsets[i],n,(onsets[i+1] || 4.04)-onsets[i]+.035,.78));
+    for (const start of [0, birthdayPhrase]) {
+      [60,60,62,60,65,64].forEach((n,i)=>keys(start+onsets[i],n,(onsets[i+1] || 4.04)-onsets[i]+.035,.78));
+    }
   } else if(key==='dance') {
     // The same four notes return at twice the speed.
     const [slow,quick]=markers;

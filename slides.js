@@ -47,8 +47,8 @@
   }
   function followBeat() {
     if (!playing) return;
-    const { notes, audio, markers } = playing;
-    const time = audio.currentTime;
+    const { notes, audio, markers, phraseSeconds } = playing;
+    const time = phraseSeconds ? audio.currentTime % phraseSeconds : audio.currentTime;
     const marker = markers.filter(at => at <= time).length - 1;
     notes.forEach((el, i) => el.classList.toggle('lit', i === marker));
     frame = requestAnimationFrame(followBeat);
@@ -61,7 +61,11 @@
     const audio = section.querySelector('audio');
     const error = section.querySelector('.error');
     error.textContent = '';
-    const track = { btn, audio, notes: section.querySelectorAll('[data-note]'), markers: btn.dataset.markers.split(',').filter(Boolean).map(Number) };
+    const track = {
+      btn, audio, notes: section.querySelectorAll('[data-note]'),
+      markers: btn.dataset.markers.split(',').filter(Boolean).map(Number),
+      phraseSeconds: Number(btn.dataset.phraseSeconds) || 0
+    };
     playing = track;
     btn.classList.add('playing');
     btn.querySelector('span').textContent = 'Stop';

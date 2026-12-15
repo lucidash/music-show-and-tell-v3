@@ -32,11 +32,12 @@ function head(title, css, d, lang='ko') {
 }
 function playButton(s) {
   if (!s.play) return '';
-  const {src, markers} = audioInfo(s.key);
+  const {src, markers, phraseSeconds} = audioInfo(s.key);
+  const phraseAttr = phraseSeconds ? ` data-phrase-seconds="${phraseSeconds}"` : '';
   const n = Array.isArray(s.line) ? s.line.length : (s.key === 'sing' ? s.line.split(' ').length : 0);
   if (markers.length !== n) throw new Error('Check cue timing on slide ' + s.id);
   return `<div class="music">
-    <button class="playback" type="button" data-markers="${markers.join(',')}" data-label="${esc(s.play)}">${icon('play')}${icon('stop')}<span>${esc(s.play)}</span></button>
+    <button class="playback" type="button" data-markers="${markers.join(',')}"${phraseAttr} data-label="${esc(s.play)}">${icon('play')}${icon('stop')}<span>${esc(s.play)}</span></button>
     <audio preload="none" src="${src}"></audio>
     <span class="error" role="status"></span>
   </div>`;
