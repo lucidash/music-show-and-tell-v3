@@ -98,7 +98,7 @@
         "친구는 북으로 일정한 박자를 맞춰요.",
         "두 악기 소리가 함께 들리나요?"
       ],
-      "action": "피아노와 북을 짚으며 두 문장을 말해요. 재생 버튼을 누르고 두 소리가 겹칠 때 마지막 질문을 해요.",
+      "action": "피아노와 북을 짚으며 두 문장을 말해요. 두 소리가 함께 들리면 마지막 질문을 해요.",
       "cue": ["Piano plays the melody", "Drum keeps the beat", "Both instruments together"],
       "move": "피아노를 치고 무릎을 두드려요."
     },

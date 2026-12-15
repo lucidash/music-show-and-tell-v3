@@ -7,12 +7,33 @@
   const title = document.getElementById('page-title');
   const dots = [...document.querySelectorAll('[data-slide]')];
   const fullscreen = document.getElementById('fullscreen');
-  let current = 0;
+  let current = -1;
 
-  // All sound starts from a click or keypress. Moving to another page always stops it.
+  const autoplayDelay = 1000;
+  let autoplayTimer;
   let playing = null;
   let frame = 0;
+  function danceVideo(section) {
+    const movie = section.querySelector('video');
+    return movie && !matchMedia('(prefers-reduced-motion: reduce)').matches && movie.canPlayType('video/mp4') ? movie : null;
+  }
+  function scheduleSound(section) {
+    const btn = section.querySelector('.playback');
+    if (!btn || document.hidden) return;
+    section.querySelector('.error').textContent = '';
+    // Use the wait to buffer just this slide's preferred track, not the whole deck.
+    const media = danceVideo(section) || section.querySelector('audio');
+    if (media.preload === 'none') {
+      media.preload = 'auto';
+      media.load();
+    }
+    autoplayTimer = setTimeout(() => {
+      if (!section.hidden && !document.hidden && !playing) play(btn);
+    }, autoplayDelay);
+  }
   function stopSound() {
+    // Navigation, manual playback and leaving the page also cancel a pending start.
+    clearTimeout(autoplayTimer);
     if (!playing) return;
     const { btn, audio, notes } = playing;
     playing = null;
@@ -47,25 +68,28 @@
     try {
       // Slide 4: one media clock for the animation, soundtrack and word highlights.
       // The original still + WAV is also available offline if the movie cannot play.
-      const movie = section.querySelector('video');
-      if (movie && !matchMedia('(prefers-reduced-motion: reduce)').matches && movie.canPlayType('video/mp4')) {
+      const movie = danceVideo(section);
+      if (movie) {
         track.audio = movie;
         try {
           await movie.play();
           if (playing !== track) return;
           movie.hidden = false;
-        } catch {
+        } catch (err) {
           if (playing !== track) return;
+          if (err.name === 'NotAllowedError') throw err;
           movie.pause();
           track.audio = audio;
         }
       }
       if (track.audio === audio) await audio.play();
       if (playing === track && track.notes.length) followBeat();
-    } catch {
+    } catch (err) {
       if (playing === track) {
         stopSound();
-        error.textContent = 'No sound? Continue with the picture.';
+        error.textContent = err.name === 'NotAllowedError'
+          ? 'Tap ▶ or press P.'
+          : 'No sound? Continue with the picture.';
       }
     }
   }
@@ -87,8 +111,10 @@
   window.addEventListener('pagehide', stopSound);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopSound(); });
   function showSlide(index, updateHash = true) {
+    const target = Math.max(0, Math.min(slides.length - 1, index));
+    if (target === current) return;
     stopSound();
-    current = Math.max(0, Math.min(slides.length - 1, index));
+    current = target;
     slides.forEach((slide, i) => { slide.hidden = i !== current; });
     dots.forEach((dot, i) => {
       if (i === current) dot.setAttribute('aria-current', 'step');
@@ -104,6 +130,7 @@
       catch { location.hash = `slide-${current + 1}`; }
     }
     window.scrollTo(0, 0);
+    scheduleSound(slides[current]);
   }
 
   function readHash() {

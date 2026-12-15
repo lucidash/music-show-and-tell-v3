@@ -107,7 +107,7 @@ function thumbnail(s,d) {
 }
 function ringCover(d) {
   return `<aside class="ring-cover" lang="en">
-    <span>Show &amp; Tell &nbsp; / &nbsp; V2</span>
+    <span>Show &amp; Tell &nbsp; / &nbsp; V3</span>
     <h2>Music</h2>
     ${thumbnail(d.slides[0],d)}
     <p>${esc(d.question)}</p>
@@ -125,7 +125,7 @@ function scriptSection(s,d) {
   return `<section class="script-section" id="script-${s.id}"${s.id%3 ? ' data-cut' : ''}>
     <div class="script-side"><a href="index.html#slide-${s.id}" target="_blank" rel="noopener" aria-label="${s.id}번 슬라이드 보기">${thumbnail(s,d)}</a></div>
     <div class="script-copy">
-      <h2 lang="en"><span class="number" data-edition="Music  /  V2">${num(s.id)}</span>${esc(s.title)}</h2>
+      <h2 lang="en"><span class="number" data-edition="Music  /  V3">${num(s.id)}</span>${esc(s.title)}</h2>
       <div class="speech" lang="en">${s.en.map(t=>`<p>${cardText(t)}</p>`).join('')}</div>
       <p class="meaning">${s.ko.map(esc).join(' ')}</p>
       <p class="action"><b>동작</b> ${esc(s.action)}</p>
@@ -137,7 +137,7 @@ function top(label, main, tip) {
 }
 export function script(d) {
   const count=d.slides.flatMap(s=>s.en).join(' ').trim().split(/\s+/).length;
-  return `${head('Music V2: 영·한 발표 대본', 'handouts',d)}
+  return `${head('Music V3: 영·한 발표 대본', 'handouts',d)}
 <body><main class="handouts">
   ${toolbar('script')}
   <input class="print-mode" type="radio" id="ring-print" name="format" autocomplete="off" checked>
@@ -174,7 +174,7 @@ export function script(d) {
     <ol>
       <li><b>잠자리와 생일:</b> 오르골을 들을 때는 어떻게 느끼는지, 할머니는 왜 웃으시는지 물어봐요. 3장에서 노래를 부른다면 화면의 색이 바뀌는 대로 첫 소절만 따라 불러요.</li>
       <li><b>춤과 연주:</b> 4장에서 같은 가락이 빨라질 때 몸동작을 바꿔 봐요. 5장에서는 피아노, 북, 두 악기가 함께 나오는 순서로 들어요. 한 번은 멜로디를 흥얼거리고, 다시 들을 땐 박자를 짚어 봐요.</li>
-      <li><b>발표할 때:</b> 소리는 선택 사항이에요. 시간이 짧다면 5장만 재생해도 돼요. 소리가 안 나면 5장의 질문을 <span lang="en">“Now they’re making music together!”</span>로 바꾸고 6장에서 직접 박수를 이끌어요.</li>
+      <li><b>발표할 때:</b> 2~6장은 약 1초 뒤에 음악이 나와요. 재생 버튼이나 P 키로 멈추거나 다시 들을 수 있어요. 소리가 안 나면 5장의 질문을 <span lang="en">“Now they’re making music together!”</span>로 바꾸고 6장에서 직접 박수를 이끌어요.</li>
     </ol>
     ${folio('연습 안내',3)}
   </article>
@@ -183,7 +183,7 @@ export function script(d) {
 
 function card(s,d) {
   return `<article class="cue-card"${s.id%3 ? ' data-cut' : ''}>
-    <div class="card-top" lang="en"><strong>${num(s.id)}</strong><span>Music &nbsp; / &nbsp; V2</span></div>
+    <div class="card-top" lang="en"><strong>${num(s.id)}</strong><span>Music &nbsp; / &nbsp; V3</span></div>
     ${thumbnail(s,d)}
     <h2 lang="en">${esc(s.title)}</h2>
     <div class="prompts" lang="en">${s.cue.map(t=>`<p>${cardText(t)}</p>`).join('')}</div>
@@ -191,7 +191,7 @@ function card(s,d) {
   </article>`;
 }
 export function cards(d) {
-  return `${head('Music V2: 큐 카드와 한 장 요약표', 'handouts',d)}
+  return `${head('Music V3: 큐 카드와 한 장 요약표', 'handouts',d)}
 <body><main class="handouts">
   ${toolbar('cards')}
   <header class="print-guide"><h1>발표 큐 카드</h1><p>1~3쪽은 A4 가로 · 단면 · 실제 크기(100%)로 인쇄하세요. 점선 두 곳을 잘라 왼쪽 위 원을 뚫으면 대본 카드와 같은 크기예요. 마지막 칸은 표지, 4쪽은 자르지 않고 쓰는 요약표예요.</p></header>
